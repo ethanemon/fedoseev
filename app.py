@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, jsonify
 import sqlite3
 import os
 from datetime import datetime, date, timedelta
+import os
 
 app = Flask(__name__)
 DB_PATH = os.path.join(os.path.dirname(__file__), 'autoservice.db')
@@ -152,6 +153,7 @@ def update_status(appt_id):
     conn.close()
     return jsonify({"ok": True})
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     init_db()
-    app.run(debug=True, port=5001)
+    port = int(os.environ.get("PORT", 5001))
+    app.run(host="0.0.0.0", port=port)
