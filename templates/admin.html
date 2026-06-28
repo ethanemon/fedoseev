@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Панель администратора — АвтоЦентр Федосеев</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+body { background: #f4f6fa; }
+.admin-header { background: #1a1a2e; color: #fff; padding: 16px 0; }
+.admin-header .container { display:flex; align-items:center; justify-content:space-between; }
+.admin-logo { font-size:1.1rem; font-weight:700; }
+.admin-wrap { max-width:1200px; margin:32px auto; padding:0 24px; }
+.admin-title { font-size:1.6rem; font-weight:700; margin-bottom:24px; color:#1a1a2e; }
+.filters { display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
+.filters select, .filters input { padding:8px 12px; border:1.5px solid #ddd; border-radius:8px; font-size:.9rem; }
+.table-wrap { background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,.06); }
+table { width:100%; border-collapse:collapse; }
+thead { background:#f8f9fc; }
+th { padding:14px 16px; text-align:left; font-size:.82rem; color:#666; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid #eee; }
+td { padding:14px 16px; font-size:.9rem; border-bottom:1px solid #f0f0f0; vertical-align:middle; }
+tr:last-child td { border-bottom:none; }
+.badge { padding:4px 10px; border-radius:20px; font-size:.78rem; font-weight:600; }
+.badge-new { background:#e8f4fd; color:#1a73e8; }
+.badge-confirmed { background:#e8f8e8; color:#2e7d32; }
+.badge-done { background:#f0f0f0; color:#555; }
+.badge-cancelled { background:#fdecea; color:#c62828; }
+.status-sel { padding:4px 8px; border:1px solid #ddd; border-radius:6px; font-size:.82rem; cursor:pointer; }
+.stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap:16px; margin-bottom:28px; }
+.stat-card { background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+.stat-card__num { font-size:2rem; font-weight:800; color:#6c63ff; }
+.stat-card__lbl { font-size:.85rem; color:#888; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="admin-header">
+  <div class="container">
+    <div class="admin-logo">🔧 АвтоЦентр · Панель администратора</div>
+    <a href="/" style="color:#aaa;text-decoration:none;font-size:.9rem;">← На сайт</a>
+  </div>
+</div>
+<div class="admin-wrap">
+  <h1 class="admin-title">Записи клиентов</h1>
+  <div class="stats" id="statsRow"></div>
+  <div class="filters">
+    <input type="date" id="filterDate" placeholder="Дата">
+    <select id="filterStatus">
+      <option value="">Все статусы</option>
+      <option value="new">Новая</option>
+      <option value="confirmed">Подтверждена</option>
+      <option value="done">Выполнена</option>
+      <option value="cancelled">Отменена</option>
+    </select>
+    <input type="text" id="filterSearch" placeholder="Поиск по имени / номеру...">
+    <button class="btn btn--primary" onclick="loadAppointments()">Обновить</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Дата / Время</th><th>Клиент</th><th>Телефон</th>
+          <th>Услуга</th><th>Авто</th><th>Г.в.</th><th>Номер</th><th>Статус</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+</div>
+<script>
+const LABELS = {new:'Новая',confirmed:'Подтверждена',done:'Выполнена',cancelled:'Отменена'};
+const BADGE  = {new:'badge-new',confirmed:'badge-confirmed',done:'badge-done',cancelled:'badge-cancelled'};
+
+async function loadAppointments() {
+  const res = await fetch('/api/appointments');
+  let rows = await res.json();
+
+  const fDate   = document.getElementById('filterDate').value;
+  const fStatus = document.getElementById('filterStatus').value;
+  const fSearch = document.getElementById('filterSearch').value.toLowerCase();
+
+  if (fDate)   rows = rows.filter(r => r.date === fDate);
+  if (fStatus) rows = rows.filter(r => r.status === fStatus);
+  if (fSearch) rows = rows.filter(r =>
+    r.client_name.toLowerCase().includes(fSearch) ||
+    r.car_number.toLowerCase().includes(fSearch) ||
+    r.client_phone.includes(fSearch)
+  );
+
+  // Stats
+  const total = rows.length;
+  const byStatus = {new:0,confirmed:0,done:0,cancelled:0};
+  rows.forEach(r => { if(byStatus[r.status]!==undefined) byStatus[r.status]++; });
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-card"><div class="stat-card__num">${total}</div><div class="stat-card__lbl">Всего записей</div></div>
+    <div class="stat-card"><div class="stat-card__num">${byStatus.new}</div><div class="stat-card__lbl">Новых</div></div>
+    <div class="stat-card"><div class="stat-card__num">${byStatus.confirmed}</div><div class="stat-card__lbl">Подтверждено</div></div>
+    <div class="stat-card"><div class="stat-card__num">${byStatus.done}</div><div class="stat-card__lbl">Выполнено</div></div>
+  `;
+
+  const tbody = document.getElementById('tableBody');
+  if (!rows.length) { tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:40px;color:#aaa">Записей не найдено</td></tr>'; return; }
+
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td style="color:#999">${r.id}</td>
+      <td><strong>${r.date}</strong><br><span style="color:#888;font-size:.82rem">${r.time}</span></td>
+      <td>${r.client_name}</td>
+      <td>${r.client_phone}</td>
+      <td>${r.procedure_type}</td>
+      <td>${r.car_brand}</td>
+      <td>${r.car_year}</td>
+      <td><code style="background:#f4f6fa;padding:2px 6px;border-radius:4px">${r.car_number}</code></td>
+      <td>
+        <select class="status-sel" onchange="updateStatus(${r.id}, this.value)">
+          ${['new','confirmed','done','cancelled'].map(s =>
+            `<option value="${s}" ${r.status===s?'selected':''}>${LABELS[s]}</option>`
+          ).join('')}
+        </select>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function updateStatus(id, status) {
+  await fetch(`/api/appointments/${id}/status`, {
+    method: 'PATCH',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({status})
+  });
+  loadAppointments();
+}
+
+document.getElementById('filterDate').addEventListener('change', loadAppointments);
+document.getElementById('filterStatus').addEventListener('change', loadAppointments);
+document.getElementById('filterSearch').addEventListener('input', loadAppointments);
+loadAppointments();
+</script>
+</body>
+</html>

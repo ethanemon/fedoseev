@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multicar1 — Автосервис в Мытищах</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- ─── ШАПКА ─────────────────────────────────────────────── -->
+<header class="header">
+  <div class="container header__inner">
+    <a href="#" class="logo">
+      <span class="logo__icon">🔧</span>
+      <div>
+        <span class="logo__name">Multicar1</span>
+        <span class="logo__sub">Мытищи · Вёшки</span>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="#services-section">Услуги</a>
+      <a href="#gallery">Работы</a>
+      <a href="#about">О нас</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header__right">
+      <a href="#booking" class="btn btn--primary">Записаться</a>
+    </div>
+  </div>
+</header>
+
+<!-- ─── ГЛАВНЫЙ ЭКРАН ──────────────────────────────────────── -->
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <div class="hero__badge">Работаем без выходных · 09:00 – 19:00</div>
+      <h1 class="hero__title">Ремонт и обслуживание<br>автомобилей <em>в Мытищах</em></h1>
+      <p class="hero__desc">Честный автосервис с 12-летней историей. Называем реальную цену до начала работ, делаем в срок и даём письменную гарантию.</p>
+      <div class="hero__actions">
+        <a href="#booking" class="btn btn--white btn--lg">Записаться онлайн</a>
+        <a href="#gallery" class="btn btn--outline-white btn--lg">Наши работы</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><span class="stat__num">2 400+</span><span class="stat__lbl">Клиентов</span></div>
+        <div class="stat"><span class="stat__num">12 лет</span><span class="stat__lbl">Опыта</span></div>
+        <div class="stat"><span class="stat__num">5</span><span class="stat__lbl">Мастеров</span></div>
+        <div class="stat"><span class="stat__num">4.9 ⭐</span><span class="stat__lbl">Рейтинг</span></div>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__slider">
+        <div class="slider__track" id="sliderTrack">
+
+          <div class="slide">
+            <div class="slide__img slide__img--1">
+              
+            </div>
+            <div class="slide__caption">
+              <span class="slide__tag">Детейлинг</span>
+              <strong>BMW 5 Series</strong>
+              <p>Полировка + нанокерамика. Блеск как у нового.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide__img slide__img--2">
+              
+            </div>
+            <div class="slide__caption">
+              <span class="slide__tag">Кузовной ремонт</span>
+              <strong>Mercedes GLE</strong>
+              <p>Убрали вмятину на крыле — без покраски, без следа.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide__img slide__img--3">
+              
+            </div>
+            <div class="slide__caption">
+              <span class="slide__tag">Полировка</span>
+              <strong>Toyota Land Cruiser</strong>
+              <p>Абразивная полировка: убрали все царапины от мойки.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide__img slide__img--4">
+              
+            </div>
+            <div class="slide__caption">
+              <span class="slide__tag">Антикоррозийная обработка</span>
+              <strong>Kia Sportage</strong>
+              <p>Обработка днища и арок — защита на 3 года.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide__img slide__img--5">
+              
+            </div>
+            <div class="slide__caption">
+              <span class="slide__tag">Химчистка салона</span>
+              <strong>Volkswagen Tiguan</strong>
+              <p>Полная химчистка салона — как будто только из салона.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="slider__controls">
+          <button class="slider__btn" id="slidePrev">‹</button>
+          <div class="slider__dots" id="sliderDots"></div>
+          <button class="slider__btn" id="slideNext">›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── БЫСТРЫЕ УСЛУГИ ─────────────────────────────────────── -->
+<div class="quick-services">
+  <div class="container quick-services__inner">
+    <a href="#booking" class="qs-item"><span>🛢️</span>Замена масла</a>
+    <a href="#booking" class="qs-item"><span>🔍</span>Диагностика</a>
+    <a href="#booking" class="qs-item"><span>🔄</span>Шиномонтаж</a>
+    <a href="#booking" class="qs-item"><span>🛑</span>Тормоза</a>
+    <a href="#booking" class="qs-item"><span>⚙️</span>ТО по регламенту</a>
+    <a href="#booking" class="qs-item"><span>❄️</span>Кондиционер</a>
+  </div>
+</div>
+
+<!-- ─── УСЛУГИ ─────────────────────────────────────────────── -->
+<section class="section" id="services-section">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <div class="section__label">Что мы делаем</div>
+        <h2 class="section__title">Наши услуги</h2>
+        <p class="section__sub">Полный спектр работ — от замены масла до кузовного ремонта</p>
+      </div>
+      <a href="#booking" class="btn btn--primary">Записаться →</a>
+    </div>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- ─── ГАЛЕРЕЯ ────────────────────────────────────────────── -->
+<section class="section gallery-section section--light" id="gallery">
+  <div class="container">
+    <div class="section__label">Портфолио</div>
+    <h2 class="section__title">Примеры наших работ</h2>
+    <p class="section__sub">Реальные автомобили, реальные результаты</p>
+    <div class="gallery-filter">
+      <button class="gf-btn active" data-filter="all">Все работы</button>
+      <button class="gf-btn" data-filter="engine">Двигатель</button>
+      <button class="gf-btn" data-filter="body">Кузов</button>
+      <button class="gf-btn" data-filter="wheels">Колёса</button>
+      <button class="gf-btn" data-filter="to">ТО</button>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-card" data-cat="engine">
+        <div class="gallery-img gi--1"></div>
+        <div class="gallery-info"><span class="gallery-tag">Двигатель</span><h4>Замена ремня ГРМ</h4><p>Toyota Camry, 2017 г. Заменили ремень, ролики и помпу. Машина у нас на плановом обслуживании уже три года.</p></div>
+      </div>
+      <div class="gallery-card" data-cat="body">
+        <div class="gallery-img gi--2"></div>
+        <div class="gallery-info"><span class="gallery-tag">Кузов</span><h4>Полировка кузова</h4><p>BMW 3 Series, 2019 г. После абразивной полировки исчезли мелкие царапины от мойки. Клиент остался в восторге.</p></div>
+      </div>
+      <div class="gallery-card" data-cat="wheels">
+        <div class="gallery-img gi--3"></div>
+        <div class="gallery-info"><span class="gallery-tag">Колёса</span><h4>Сезонная замена шин</h4><p>Volkswagen Tiguan. Замена резины + балансировка всех четырёх колёс. Уложились за 40 минут без очереди.</p></div>
+      </div>
+      <div class="gallery-card" data-cat="engine">
+        <div class="gallery-img gi--4"></div>
+        <div class="gallery-info"><span class="gallery-tag">Двигатель</span><h4>Компьютерная диагностика</h4><p>Считываем коды ошибок со всех блоков управления. Находим причину за один визит, без лишних разборок.</p></div>
+      </div>
+      <div class="gallery-card" data-cat="to">
+        <div class="gallery-img gi--5"></div>
+        <div class="gallery-info"><span class="gallery-tag">ТО</span><h4>Плановое ТО</h4><p>Kia Sportage. Замена масла и фильтров, проверка всех жидкостей и тормозов. Работа заняла час.</p></div>
+      </div>
+      <div class="gallery-card" data-cat="wheels">
+        <div class="gallery-img gi--6"></div>
+        <div class="gallery-info"><span class="gallery-tag">Колёса</span><h4>Развал-схождение</h4><p>Mercedes C-Class. Настройка геометрии на 3D-стенде. Машина перестала тянуть в сторону, шины теперь изнашиваются равномерно.</p></div>
+      </div>
+      <div class="gallery-card" data-cat="body">
+        <div class="gallery-img gi--7"></div>
+        <div class="gallery-info"><span class="gallery-tag">Кузов</span><h4>Ремонт вмятины без покраски</h4><p>Hyundai Solaris. Убрали вмятину на крыле методом PDR — без шпаклёвки и покраски. Следа не осталось.</p></div>
+      </div>
+      <div class="gallery-card" data-cat="engine">
+        <div class="gallery-img gi--8"></div>
+        <div class="gallery-info"><span class="gallery-tag">Двигатель</span><h4>Замена тормозных колодок</h4><p>Lada Vesta. Поменяли передние и задние колодки, проточили диски. Педаль стала чёткой и информативной.</p></div>
+      </div>
+      <div class="gallery-card" data-cat="to">
+        <div class="gallery-img gi--9"></div>
+        <div class="gallery-info"><span class="gallery-tag">ТО</span><h4>Заправка кондиционера</h4><p>Nissan Qashqai. Заправили фреоном, нашли и устранили микроутечку. Теперь дует холодом как новый.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── КАК МЫ РАБОТАЕМ ────────────────────────────────────── -->
+<section class="process-section section">
+  <div class="container">
+    <div class="section__label section__label--light">Процесс</div>
+    <h2 class="section__title section__title--light">Как мы работаем</h2>
+    <p class="section__sub section__sub--light" style="margin-bottom:56px">4 шага от записи до готового автомобиля</p>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="process-num">1</div>
+        <div class="process-icon">📱</div>
+        <h3>Онлайн-запись</h3>
+        <p>Выбираете дату и время на сайте — без звонков, в любое время суток</p>
+      </div>
+      <div class="process-arrow">→</div>
+      <div class="process-step">
+        <div class="process-num">2</div>
+        <div class="process-icon">🔍</div>
+        <h3>Осмотр и смета</h3>
+        <p>Мастер осматривает автомобиль и называет точную стоимость до начала работ</p>
+      </div>
+      <div class="process-arrow">→</div>
+      <div class="process-step">
+        <div class="process-num">3</div>
+        <div class="process-icon">🔧</div>
+        <h3>Ремонт</h3>
+        <p>Делаем всё в оговорённые сроки, используем только проверенные запчасти</p>
+      </div>
+      <div class="process-arrow">→</div>
+      <div class="process-step">
+        <div class="process-num">4</div>
+        <div class="process-icon">✅</div>
+        <h3>Выдача авто</h3>
+        <p>Показываем что и зачем сделали, выдаём гарантийный талон на руки</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── О НАС ──────────────────────────────────────────────── -->
+<section class="about section" id="about">
+  <div class="container">
+    <div class="about__top">
+      <div class="about__text">
+        <div class="section__label">О компании</div>
+        <h2 class="section__title">О нас</h2>
+        <p class="about__desc">Открылись в 2013 году — тогда было два поста и один мастер. Сейчас нас пятеро, четыре поста и современное оборудование. Клиенты возвращаются, потому что мы не придумываем лишних работ и называем реальную цену до начала ремонта, а не после.</p>
+        <div class="benefits">
+          <div class="benefit">
+            <span class="benefit__icon">🏆</span>
+            <div><strong>Честная диагностика</strong><p>Показываем проблему и объясняем, что будет если не чинить. Без запугивания и надуманных поломок.</p></div>
+          </div>
+          <div class="benefit">
+            <span class="benefit__icon">🔩</span>
+            <div><strong>Своё оборудование</strong><p>3D-развал, диагностические стенды, балансировочный стенд — всё есть на месте, не отправляем «к соседям».</p></div>
+          </div>
+          <div class="benefit">
+            <span class="benefit__icon">📋</span>
+            <div><strong>Гарантия письменно</strong><p>На каждую работу выдаём гарантийный талон — от 3 до 12 месяцев в зависимости от вида ремонта.</p></div>
+          </div>
+          <div class="benefit">
+            <span class="benefit__icon">💰</span>
+            <div><strong>Цена до начала работ</strong><p>Смета согласовывается заранее. Если в процессе найдём что-то ещё — позвоним и спросим разрешения.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="about__numbers">
+        <div class="about-num"><span class="about-num__val">2 400+</span><span class="about-num__lbl">Клиентов</span></div>
+        <div class="about-num"><span class="about-num__val">12</span><span class="about-num__lbl">Лет опыта</span></div>
+        <div class="about-num"><span class="about-num__val">4</span><span class="about-num__lbl">Рабочих поста</span></div>
+        <div class="about-num"><span class="about-num__val">4.9 ⭐</span><span class="about-num__lbl">Рейтинг</span></div>
+      </div>
+    </div>
+
+    <h3 class="team-title">Наши мастера</h3>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar ta--1">АФ</div>
+        <h4>Александр Федосеев</h4>
+        <span class="team-role">Руководитель · Мастер-приёмщик</span>
+        <p>В автосервисе с 2008 года. Принимает каждый автомобиль лично, объясняет что нужно сделать и почему.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar ta--2">МС</div>
+        <h4>Михаил Смирнов</h4>
+        <span class="team-role">Старший механик</span>
+        <p>8 лет опыта. Специализируется на ходовой и тормозных системах. Находит причину стука там, где другие разводят руками.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar ta--3">ДК</div>
+        <h4>Дмитрий Козлов</h4>
+        <span class="team-role">Механик</span>
+        <p>6 лет в профессии. Двигатели, ГРМ, топливные системы. Возился с карбюраторами ещё до того, как это стало редкостью.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar ta--4">ИВ</div>
+        <h4>Игорь Васильев</h4>
+        <span class="team-role">Кузовной мастер</span>
+        <p>10 лет опыта. Локальный ремонт и полировка — его конёк. Убирает царапины и вмятины так, что не найдёшь следа.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar ta--5">АП</div>
+        <h4>Алексей Петров</h4>
+        <span class="team-role">Шиномонтаж и развал</span>
+        <p>5 лет опыта. Быстрый и аккуратный — очередь у его поста не задерживается. Настраивает развал с первого раза.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ОТЗЫВЫ ─────────────────────────────────────────────── -->
+<section class="section reviews-section section--light" id="reviews">
+  <div class="container">
+    <div class="section__label">Репутация</div>
+    <h2 class="section__title">Отзывы клиентов</h2>
+    <p class="section__sub">Слова людей, которые уже приезжали к нам</p>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar ra--1">ОМ</div>
+          <div><strong>Ольга М.</strong><div class="review-stars">⭐⭐⭐⭐⭐</div></div>
+          <span class="review-date">март 2025</span>
+        </div>
+        <p>Приехала на ТО по записи — взяли ровно в то время, которое выбрала на сайте. Никакого ожидания. Позвонили в середине, сказали что нашли ещё один нюанс, спросили разрешения починить. Вот это честность.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar ra--2">АС</div>
+          <div><strong>Андрей С.</strong><div class="review-stars">⭐⭐⭐⭐⭐</div></div>
+          <span class="review-date">февраль 2025</span>
+        </div>
+        <p>Менял ремень ГРМ на Камри. Мастер показал старый ремень и объяснил, почему его пора было менять. Сделали за один день, цена совпала со сметой. Буду ездить сюда на все плановые работы.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar ra--3">ЕК</div>
+          <div><strong>Екатерина К.</strong><div class="review-stars">⭐⭐⭐⭐⭐</div></div>
+          <span class="review-date">январь 2025</span>
+        </div>
+        <p>Записалась через сайт в 23 часа — удобно, что не надо было ждать утра и дозваниваться. Шиномонтаж сделали быстро, мастер показал состояние протектора и посоветовал, когда пора менять.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar ra--4">ВН</div>
+          <div><strong>Виктор Н.</strong><div class="review-stars">⭐⭐⭐⭐⭐</div></div>
+          <span class="review-date">декабрь 2024</span>
+        </div>
+        <p>Гудела подвеска на BMW. В двух других местах сказали «меняйте всё», здесь нашли конкретную причину — сайлентблок. Заменили одно, а не всё подряд. Сэкономил прилично и гудеть перестало.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar ra--5">НИ</div>
+          <div><strong>Наталья И.</strong><div class="review-stars">⭐⭐⭐⭐⭐</div></div>
+          <span class="review-date">ноябрь 2024</span>
+        </div>
+        <p>Полировка Мерседеса — результат превзошёл ожидания. Мастер Игорь сначала объяснил, что реально убрать, а что нет. Царапины от мойки исчезли полностью. Отправила подругу — она тоже довольна.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar ra--6">РД</div>
+          <div><strong>Роман Д.</strong><div class="review-stars">⭐⭐⭐⭐⭐</div></div>
+          <span class="review-date">октябрь 2024</span>
+        </div>
+        <p>Хожу сюда уже четыре года. Цены не задирают, лишнего не предлагают, если что-то нашли — всегда покажут и спросят. В наше время это редкость. Рекомендую без оговорок.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ОНЛАЙН-ЗАПИСЬ ──────────────────────────────────────── -->
+<section class="section booking-section" id="booking">
+  <div class="container">
+    <h2 class="section__title">Онлайн-запись</h2>
+    <p class="section__sub">Выберите дату и время — займёт не больше двух минут</p>
+    <div class="booking-wrapper">
+      <div class="steps">
+        <div class="step active" id="step-ind-1"><span class="step__num">1</span><span class="step__lbl">Дата и время</span></div>
+        <div class="step-line"></div>
+        <div class="step" id="step-ind-2"><span class="step__num">2</span><span class="step__lbl">Услуга</span></div>
+        <div class="step-line"></div>
+        <div class="step" id="step-ind-3"><span class="step__num">3</span><span class="step__lbl">Данные</span></div>
+      </div>
+
+      <div class="booking-step" id="step1">
+        <div class="calendar-time-wrap">
+          <div class="calendar-block">
+            <div class="cal-header">
+              <button class="cal-nav" id="prevMonth">‹</button>
+              <span id="calTitle"></span>
+              <button class="cal-nav" id="nextMonth">›</button>
+            </div>
+            <div class="cal-weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+            <div class="cal-days" id="calDays"></div>
+          </div>
+          <div class="time-block">
+            <h3 class="time-title">Выберите время</h3>
+            <div id="timeSlots" class="time-slots"><p class="time-hint">← Сначала выберите дату</p></div>
+          </div>
+        </div>
+        <div class="step-actions"><button class="btn btn--primary" id="toStep2" disabled>Далее →</button></div>
+      </div>
+
+      <div class="booking-step hidden" id="step2">
+        <h3 class="step-heading">Выберите услугу</h3>
+        <div class="service-list" id="serviceList"></div>
+        <div class="step-actions">
+          <button class="btn btn--outline" id="backStep1">← Назад</button>
+          <button class="btn btn--primary" id="toStep3" disabled>Далее →</button>
+        </div>
+      </div>
+
+      <div class="booking-step hidden" id="step3">
+        <h3 class="step-heading">Ваши данные и автомобиль</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Ваше имя *</label><input type="text" id="clientName" placeholder="Иван Иванов"></div>
+          <div class="form-group"><label>Телефон *</label><input type="tel" id="clientPhone" placeholder="+7 (___) ___-__-__"></div>
+          <div class="form-group"><label>E-mail</label><input type="email" id="clientEmail" placeholder="example@mail.ru"></div>
+          <div class="form-group"><label>Марка автомобиля *</label><input type="text" id="carBrand" placeholder="Toyota, BMW, LADA..."></div>
+          <div class="form-group"><label>Год выпуска *</label><input type="number" id="carYear" placeholder="2018" min="1990" max="2025"></div>
+          <div class="form-group"><label>Гос. номер *</label><input type="text" id="carNumber" placeholder="А 123 БВ 77"></div>
+        </div>
+        <div class="booking-summary" id="bookingSummary"></div>
+        <div class="step-actions">
+          <button class="btn btn--outline" id="backStep2">← Назад</button>
+          <button class="btn btn--primary btn--lg" id="submitBtn">Записаться 🚗</button>
+        </div>
+      </div>
+
+      <div class="booking-step hidden" id="stepSuccess">
+        <div class="success-block">
+          <div class="success-icon">✅</div>
+          <h2>Вы записаны!</h2>
+          <p id="successText"></p>
+          <p class="success-note">Перезвоним для подтверждения в течение 30 минут в рабочее время. Спасибо, что выбрали нас!</p>
+          <button class="btn btn--primary" id="newBooking">Записать ещё раз</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── КОНТАКТЫ + КАРТА ───────────────────────────────────── -->
+<section class="section section--dark contacts" id="contacts">
+  <div class="container">
+    <div class="section__label section__label--light">Где нас найти</div>
+    <h2 class="section__title section__title--light">Контакты и адрес</h2>
+    <p class="section__sub">Приезжайте — найдёте нас легко</p>
+    <div class="contacts__inner">
+      <div class="contacts__info">
+        <div class="contact-item">
+          <span>📍</span>
+          <div><strong>Адрес</strong><p>пос. Вёшки, ул. Архитектора Жолтовского, 5А<br><small>Городской округ Мытищи, Московская область</small></p></div>
+        </div>
+        <div class="contact-item">
+          <span>📞</span>
+          <div><strong>Телефон администратора</strong><p><a href="tel:+79259651219">+7 (925) 965-12-19</a><br><small>Руководитель сервиса</small></p></div>
+        </div>
+        <div class="contact-item">
+          <span>✉️</span>
+          <div><strong>E-mail</strong><p><a href="mailto:multicar-auto@mail.ru">multicar-auto@mail.ru</a></p></div>
+        </div>
+        <div class="contact-item">
+          <span>🕐</span>
+          <div><strong>Режим работы</strong><p>Ежедневно: 09:00 – 19:00<br><small>Без выходных и праздников</small></p></div>
+        </div>
+        <div class="contact-item">
+          <span>🚗</span>
+          <div><strong>Парковка</strong><p>Бесплатная парковка на территории сервиса</p></div>
+        </div>
+        <a href="#booking" class="btn btn--primary btn--lg" style="margin-top:8px;display:inline-flex">Записаться онлайн →</a>
+      </div>
+      <div id="map"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ПОДВАЛ ─────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__logo">
+      <span>🔧</span>
+      <div>
+        <span style="display:block;font-size:1rem;font-weight:800;color:#fff">Multicar1</span>
+        <span style="font-size:.72rem;color:#666">Мытищи · Вёшки</span>
+      </div>
+    </div>
+    <div class="footer__links">
+      <a href="#services-section">Услуги</a>
+      <a href="#gallery">Работы</a>
+      <a href="#about">О нас</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+    <p class="footer__copy">© 2025 Multicar1 · Московская обл., г/о Мытищи, пос. Вёшки, ул. Архитектора Жолтовского, 5А</p>
+  </div>
+</footer>
+
+<!-- ─── ПЛАВАЮЩАЯ КНОПКА ───────────────────────────────────── -->
+<a href="#booking" class="fab-btn">Записаться</a>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>
+// КАРТА
+const map = L.map('map').setView([55.9167, 37.7500], 16);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap'
+}).addTo(map);
+const markerIcon = L.divIcon({
+  html: `<div style="background:#6c63ff;color:#fff;border-radius:50% 50% 50% 0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;transform:rotate(-45deg);box-shadow:0 4px 16px rgba(108,99,255,.5);border:3px solid #fff"><span style="transform:rotate(45deg)">🔧</span></div>`,
+  iconSize: [44, 44], iconAnchor: [22, 44], className: ''
+});
+L.marker([55.9167, 37.7500], { icon: markerIcon }).addTo(map)
+  .bindPopup(`<div style="text-align:center;padding:4px 8px"><strong>🔧 Multicar1</strong><br>ул. Архитектора Жолтовского, 5А<br><small style="color:#888">Ежедневно 09:00–19:00</small></div>`)
+  .openPopup();
+
+// ФИЛЬТР ГАЛЕРЕИ
+document.querySelectorAll('.gf-btn').forEach(btn => {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.gf-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const f = this.dataset.filter;
+    document.querySelectorAll('.gallery-card').forEach(c => {
+      c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+    });
+  });
+});
+</script>
+
+<script>
+// СЛАЙДЕР
+const track  = document.getElementById('sliderTrack');
+const slides = track ? track.querySelectorAll('.slide') : [];
+const dotsEl = document.getElementById('sliderDots');
+let current  = 0;
+let timer;
+
+function goTo(n) {
+  current = (n + slides.length) % slides.length;
+  track.style.transform = `translateX(-${current * 100}%)`;
+  document.querySelectorAll('.sdot').forEach((d, i) =>
+    d.classList.toggle('sdot--active', i === current));
+}
+
+if (slides.length) {
+  // dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('span');
+    d.className = 'sdot' + (i === 0 ? ' sdot--active' : '');
+    d.onclick = () => { goTo(i); resetTimer(); };
+    dotsEl.appendChild(d);
+  });
+
+  document.getElementById('slidePrev').onclick = () => { goTo(current - 1); resetTimer(); };
+  document.getElementById('slideNext').onclick = () => { goTo(current + 1); resetTimer(); };
+
+  function resetTimer() { clearInterval(timer); timer = setInterval(() => goTo(current + 1), 4000); }
+  resetTimer();
+}
+</script>
+
+</body>
+</html>
